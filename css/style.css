@@ -576,3 +576,113 @@ dl {
 dd {
     margin-left: 0;
 }
+
+/* ---------- Lab 26: Responsive design ---------- */
+img {
+    max-width: 100%;           /* never wider than its container */
+    height: auto;
+}
+
+fieldset {
+    min-width: 0;              /* fieldsets refuse to shrink by default */
+}
+
+select,
+textarea,
+audio {
+    max-width: 100%;
+}
+
+.table-wrap {
+    overflow-x: auto;          /* the table scrolls inside its own box */
+}
+
+/* Tablet: two project columns */
+@media (max-width: 900px) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Phone: one column for everything, stacked header */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    .hero-text,
+    .hero-text h1,
+    .hero-text .tagline {
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .project-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .screenshot {
+        float: none;
+        width: 100%;
+        margin: 0 0 1rem;
+    }
+
+    section,
+    aside {
+        padding: 1rem;
+    }
+
+    nav a {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+/* Fingers need bigger targets (Your turn) */
+@media (pointer: coarse) {
+    .btn,
+    nav a {
+        min-height: 44px;
+    }
+
+    nav a {
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
+/* Dark mode: only the variable values change */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary: #4fd1b5;            /* lighter green reads better on dark */
+        --brand: #0f6b5c;              /* header and buttons keep the deep green behind white text */
+        --text: #e4efec;
+        --muted: #a5b9b4;
+        --bg: #0f1a19;
+        --surface: #172423;
+        --border: #2a3d3a;
+        --overlay: rgba(15, 26, 25, 0.9);
+        --glow: #3a2e17;
+        --stripe: #1d2d2b;
+        --card-hover: #1f302e;
+        --visited: #c3a6ff;
+        --link-hover: hsl(42, 95%, 65%);
+    }
+
+    mark {
+        color: var(--text);
+    }
+
+    dialog {                           /* the dialog has its own default light colours */
+        background-color: var(--surface);
+        color: var(--text);
+    }
+}
