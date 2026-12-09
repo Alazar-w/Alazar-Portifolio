@@ -333,13 +333,13 @@ header .tagline {
     color: rgba(255, 255, 255, 0.85);   /* 85% white */
 }
 
-header nav a:link,
-header nav a:visited {
+nav a:link,
+nav a:visited {
     color: white;                        /* beats a:link (11 points) */
     border-color: rgba(255, 255, 255, 0.6);
 }
 
-header nav a:hover {
+nav a:hover {
     background-color: rgba(255, 255, 255, 0.15);
 }
 
@@ -404,4 +404,58 @@ pre {
     color: #e4e9f0;
     padding: 1rem;
     overflow: auto;            /* long lines scroll instead of spilling out */
+}
+
+/* ---------- Lab 22: Position, z-index, centring ---------- */
+body > nav {
+    position: sticky;
+    top: 0;
+    background-color: #06362e;   /* the dark end of the header gradient */
+    text-align: center;
+    padding: 0.5rem;
+    z-index: 100;                /* stays above the badge and everything else */
+}
+
+a.back-to-top {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background-color: hsl(42, 95%, 50%);
+    color: #1d2b2a;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    z-index: 100;
+}
+
+.card {
+    position: relative;          /* the badge is placed against its card */
+}
+
+.badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background-color: hsl(42, 95%, 50%);
+    color: #1d2b2a;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+}
+
+.thanks-page {
+    position: relative;
+    min-height: 60vh;            /* 60% of the window height */
+}
+
+.thanks-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);   /* pull back by half its own size */
+    width: 90%;
+    max-width: 420px;
+    padding: 2rem;
+    background-color: white;
+    border: 1px solid #d3e0db;
+    text-align: center;
 }

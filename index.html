@@ -15,7 +15,7 @@
 </head>
 
 <body>
-    <header>
+    <header id="top">
         <canvas id="logo" width="120" height="120">Alazar Walle logo</canvas>
         <h1>Alazar Walle<br><img src="images/profile.jpg" alt="Portrait of Alazar Walle smiling" title="Alazar Walle"
                 width="200" height="200"></h1>
@@ -28,16 +28,16 @@
             <p><a href="#contact">Send me a message</a> or <a href="files/cv.pdf" download>download my CV</a>.</p>
             <button type="button" onclick="document.getElementById('hireDialog').close()">Close</button>
         </dialog>
-
-        <nav>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
-            <a href="projects.html">All Projects</a>
-        </nav>
     </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a href="projects.html">All Projects</a>
+    </nav>
     <main>
         <section id="about">
             <h2>About Me</h2>
@@ -151,7 +151,7 @@
             </article>
 
             <article class="card">
-                <h3>Library Management System</h3>
+                <h3>Library Management System <span class="badge">New</span></h3>
                 <p>A program for borrowing and returning books.</p>
                 <img src="images/project-library.png" alt="Screenshot of the Library management system" width="400"
                     height="250">
@@ -535,6 +535,7 @@ print("Hello", i)
         ctx2.fillText("JavaScript", 160, 145);
         ctx2.fillText("Python", 235, 145);
     </script>
+    <a href="#top" class="back-to-top">↑ Top</a>
 </body>
 <footer>
     <p>Last updated: <time datetime="2026-11-05">5 November 2026</time></p>
