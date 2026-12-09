@@ -378,3 +378,30 @@ dialog::backdrop {
 .card:hover img {
     opacity: 1;
 }
+
+/* ==========================================
+   Chapter 3 Part II
+   ========================================== */
+
+/* ---------- Lab 21: Float and overflow ---------- */
+.screenshot {
+    float: left;
+    width: 45%;
+    margin: 0 1.5rem 1rem 0;   /* space on the right and below, where the text is */
+}
+
+.card h3,
+.card details {
+    clear: both;               /* start below the floated image */
+}
+
+.card {
+    overflow: auto;            /* the card grows to wrap around its floated image */
+}
+
+pre {
+    background-color: #1d2b2a;
+    color: #e4e9f0;
+    padding: 1rem;
+    overflow: auto;            /* long lines scroll instead of spilling out */
+}
