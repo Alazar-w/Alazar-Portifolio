@@ -80,91 +80,103 @@
 
         <section id="skills">
             <h2>Skills</h2>
-            <ul>
-                <li>Programming Languages
+            <div class="skills-grid">
+                <div>
                     <ul>
-                        <li>Python</li>
-                        <li>C++</li>
-                        <li>Java</li>
+                        <li>Programming Languages
+                            <ul>
+                                <li>Python</li>
+                                <li>C++</li>
+                                <li>Java</li>
+                            </ul>
+                        </li>
+                        <li>Web Development
+                            <ul>
+                                <li>HTML</li>
+                                <li>CSS (learning)</li>
+                                <li>JavaScript (next)</li>
+                            </ul>
+                        </li>
+                        <li>Soft Skills
+                            <ul>
+                                <li>Teamwork</li>
+                                <li>Presenting</li>
+                            </ul>
+                        </li>
                     </ul>
-                </li>
-                <li>Web Development
-                    <ul>
-                        <li>HTML</li>
-                        <li>CSS (learning)</li>
-                        <li>JavaScript (next)</li>
-                    </ul>
-                </li>
-                <li>Soft Skills
-                    <ul>
-                        <li>Teamwork</li>
-                        <li>Presenting</li>
-                    </ul>
-                </li>
-            </ul>
+                </div>
 
-            <h3>Skill Levels</h3>
-            <p class="skill-row">
-                <label for="lvl-html">HTML</label>
-                <meter id="lvl-html" value="0.8" min="0" max="1">80%</meter>
-            </p>
-            <p class="skill-row">
-                <label for="lvl-python">Python</label>
-                <meter id="lvl-python" value="0.7" min="0" max="1">70%</meter>
-            </p>
-            <p class="skill-row">
-                <label for="lvl-js">JavaScript</label>
-                <meter id="lvl-js" value="0.2" min="0" max="1" low="0.3" high="0.7" optimum="1">20%</meter>
-            </p>
-            <p class="skill-row">
-                <label for="lvl-cpp">C++</label>
-                <meter id="lvl-cpp" value="0.6" min="0" max="1">60%</meter>
-            </p>
+                <div>
+                    <h3>Skill Levels</h3>
+                    <p class="skill-row">
+                        <label for="lvl-html">HTML</label>
+                        <meter id="lvl-html" value="0.8" min="0" max="1">80%</meter>
+                    </p>
+                    <p class="skill-row">
+                        <label for="lvl-python">Python</label>
+                        <meter id="lvl-python" value="0.7" min="0" max="1">70%</meter>
+                    </p>
+                    <p class="skill-row">
+                        <label for="lvl-js">JavaScript</label>
+                        <meter id="lvl-js" value="0.2" min="0" max="1" low="0.3" high="0.7" optimum="1">20%</meter>
+                    </p>
+                    <p class="skill-row">
+                        <label for="lvl-cpp">C++</label>
+                        <meter id="lvl-cpp" value="0.6" min="0" max="1">60%</meter>
+                    </p>
 
-            <canvas id="skillsChart" width="300" height="150"></canvas>
+                    <canvas id="skillsChart" width="300" height="150"></canvas>
+                </div>
 
-            <h3>My Learning Roadmap</h3>
-            <ol type="1">
-                <li>HTML structure and content</li>
-                <li>CSS layout and design</li>
-                <li>JavaScript and the DOM</li>
-                <li>PHP and databases</li>
-                <li>Deploy my portfolio online</li>
-            </ol>
+                <div>
+                    <h3>My Learning Roadmap</h3>
+                    <ol type="1">
+                        <li>HTML structure and content</li>
+                        <li>CSS layout and design</li>
+                        <li>JavaScript and the DOM</li>
+                        <li>PHP and databases</li>
+                        <li>Deploy my portfolio online</li>
+                    </ol>
+                </div>
 
-            <h3>Tools I Use</h3>
-            <dl>
-                <dt>VS Code</dt>
-                <dd>The code editor I use for every lab.</dd>
-                <dt>Chrome DevTools</dt>
-                <dd>Inspects the HTML of any page and helps me find mistakes.</dd>
-                <dt>Git and GitHub</dt>
-                <dd>Saves versions of my code and shares my projects online.</dd>
-            </dl>
+                <div>
+                    <h3>Tools I Use</h3>
+                    <dl>
+                        <dt>VS Code</dt>
+                        <dd>The code editor I use for every lab.</dd>
+                        <dt>Chrome DevTools</dt>
+                        <dd>Inspects the HTML of any page and helps me find mistakes.</dd>
+                        <dt>Git and GitHub</dt>
+                        <dd>Saves versions of my code and shares my projects online.</dd>
+                    </dl>
+                </div>
+            </div>
         </section>
 
         <section id="projects">
             <h2>Projects</h2>
-            <article class="card">
-                <h3>Simple Calculator</h3>
-                <p>A calculator that performs basic arithmetic operations.</p>
-                <img src="images/project-calculator.png" alt="Screenshot of the calculator showing 12 + 30 = 42" width="400"
-                    height="250">
-                <p>A calculator that adds, subtracts, multiplies and divides.</p>
-            </article>
+            <div class="project-grid">
+                <article class="card">
+                    <h3>Simple Calculator</h3>
+                    <p>A calculator that performs basic arithmetic operations.</p>
+                    <img src="images/project-calculator.png" alt="Screenshot of the calculator showing 12 + 30 = 42" width="400"
+                        height="250">
+                    <p>A calculator that adds, subtracts, multiplies and divides.</p>
+                </article>
 
-            <article class="card">
-                <h3>Library Management System <span class="badge">New</span></h3>
-                <p>A program for borrowing and returning books.</p>
-                <img src="images/project-library.png" alt="Screenshot of the Library management system" width="400"
-                    height="250">
-                <p>The library is managed across the system.</p>
-            </article>
+                <article class="card">
+                    <h3>Library Management System <span class="badge">New</span></h3>
+                    <p>A program for borrowing and returning books.</p>
+                    <img src="images/project-library.png" alt="Screenshot of the Library management system" width="400"
+                        height="250">
+                    <p>The library is managed across the system.</p>
+                </article>
 
-            <article class="card">
-                <h3>Chess Game</h3>
-                <p>A game where players compete using chess pieces.</p>
-            </article>
+                <article class="card">
+                    <h3>Chess Game</h3>
+                    <p>A game where players compete using chess pieces.</p>
+                </article>
+            </div>
 
             <h3>My First Python Program</h3>
             <p>The first thing I wrote in Python was <code>print("Hello, World!")</code>.
