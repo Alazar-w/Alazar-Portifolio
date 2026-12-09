@@ -686,3 +686,66 @@ audio {
         color: var(--text);
     }
 }
+
+/* ---------- Lab 27: Transitions and animations ---------- */
+.btn,
+nav a {
+    transition: background-color 0.3s ease;   /* on the normal state, so it runs both ways */
+}
+
+.card img {
+    transition: opacity 0.3s ease;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+@media (hover: hover) {                       /* touchscreens cannot hover */
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);   /* x y blur colour */
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-text {
+    animation: fadeUp 0.8s ease-out 0.2s both;   /* both = hidden during the delay, stays at the end state */
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+#logo {
+    animation: spin 1s ease-out;
+}
+
+@keyframes pulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.badge {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Respect visitors who turn motion off */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
