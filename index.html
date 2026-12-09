@@ -15,29 +15,32 @@
 </head>
 
 <body>
-    <header>
+    <header id="top">
         <canvas id="logo" width="120" height="120">Alazar Walle logo</canvas>
-        <h1>Alazar Walle<br><img src="images/profile.jpg" alt="Portrait of Alazar Walle smiling" title="Alazar Walle"
-                width="200" height="200"></h1>
-        <p class="tagline">Software Engineering student and aspiring web developer.</p>
+        <img src="images/profile.jpg" alt="Portrait of Alazar Walle smiling" title="Alazar Walle" width="200"
+            height="200">
+        <div class="hero-text">
+            <h1>Alazar Walle</h1>
+            <p class="tagline">Software Engineering student and aspiring web developer.</p>
 
-        <button type="button" class="btn" onclick="document.getElementById('hireDialog').showModal()">Hire me</button>
-        <dialog id="hireDialog">
-            <h2>Available for internships</h2>
-            <p>I am available for internships and freelance web projects from June 2027.</p>
-            <p><a href="#contact">Send me a message</a> or <a href="files/cv.pdf" download>download my CV</a>.</p>
-            <button type="button" onclick="document.getElementById('hireDialog').close()">Close</button>
-        </dialog>
-
-        <nav>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
-            <a href="projects.html">All Projects</a>
-        </nav>
+            <button type="button" class="btn" onclick="document.getElementById('hireDialog').showModal()">Hire me</button>
+            <dialog id="hireDialog">
+                <h2>Available for internships</h2>
+                <p>I am available for internships and freelance web projects from June 2027.</p>
+                <p><a href="#contact">Send me a message</a> or <a href="files/cv.pdf" download>download my CV</a>.</p>
+                <button type="button" onclick="document.getElementById('hireDialog').close()">Close</button>
+            </dialog>
+        </div>
     </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a href="projects.html">All Projects</a>
+    </nav>
     <main>
         <section id="about">
             <h2>About Me</h2>
@@ -77,96 +80,109 @@
 
         <section id="skills">
             <h2>Skills</h2>
-            <ul>
-                <li>Programming Languages
+            <div class="skills-grid">
+                <div>
                     <ul>
-                        <li>Python</li>
-                        <li>C++</li>
-                        <li>Java</li>
+                        <li>Programming Languages
+                            <ul>
+                                <li>Python</li>
+                                <li>C++</li>
+                                <li>Java</li>
+                            </ul>
+                        </li>
+                        <li>Web Development
+                            <ul>
+                                <li>HTML</li>
+                                <li>CSS (learning)</li>
+                                <li>JavaScript (next)</li>
+                            </ul>
+                        </li>
+                        <li>Soft Skills
+                            <ul>
+                                <li>Teamwork</li>
+                                <li>Presenting</li>
+                            </ul>
+                        </li>
                     </ul>
-                </li>
-                <li>Web Development
-                    <ul>
-                        <li>HTML</li>
-                        <li>CSS (learning)</li>
-                        <li>JavaScript (next)</li>
-                    </ul>
-                </li>
-                <li>Soft Skills
-                    <ul>
-                        <li>Teamwork</li>
-                        <li>Presenting</li>
-                    </ul>
-                </li>
-            </ul>
+                </div>
 
-            <h3>Skill Levels</h3>
-            <p>
-                <label for="lvl-html">HTML</label>
-                <meter id="lvl-html" value="0.8" min="0" max="1">80%</meter>
-            </p>
-            <p>
-                <label for="lvl-python">Python</label>
-                <meter id="lvl-python" value="0.7" min="0" max="1">70%</meter>
-            </p>
-            <p>
-                <label for="lvl-js">JavaScript</label>
-                <meter id="lvl-js" value="0.2" min="0" max="1" low="0.3" high="0.7" optimum="1">20%</meter>
-            </p>
-            <p>
-                <label for="lvl-cpp">C++</label>
-                <meter id="lvl-cpp" value="0.6" min="0" max="1">60%</meter>
-            </p>
+                <div>
+                    <h3>Skill Levels</h3>
+                    <p class="skill-row">
+                        <label for="lvl-html">HTML</label>
+                        <meter id="lvl-html" value="0.8" min="0" max="1">80%</meter>
+                    </p>
+                    <p class="skill-row">
+                        <label for="lvl-python">Python</label>
+                        <meter id="lvl-python" value="0.7" min="0" max="1">70%</meter>
+                    </p>
+                    <p class="skill-row">
+                        <label for="lvl-js">JavaScript</label>
+                        <meter id="lvl-js" value="0.2" min="0" max="1" low="0.3" high="0.7" optimum="1">20%</meter>
+                    </p>
+                    <p class="skill-row">
+                        <label for="lvl-cpp">C++</label>
+                        <meter id="lvl-cpp" value="0.6" min="0" max="1">60%</meter>
+                    </p>
 
-            <canvas id="skillsChart" width="300" height="150"></canvas>
+                    <canvas id="skillsChart" width="300" height="150"></canvas>
+                </div>
 
-            <h3>My Learning Roadmap</h3>
-            <ol type="1">
-                <li>HTML structure and content</li>
-                <li>CSS layout and design</li>
-                <li>JavaScript and the DOM</li>
-                <li>PHP and databases</li>
-                <li>Deploy my portfolio online</li>
-            </ol>
+                <div>
+                    <h3>My Learning Roadmap</h3>
+                    <ol type="1">
+                        <li>HTML structure and content</li>
+                        <li>CSS layout and design</li>
+                        <li>JavaScript and the DOM</li>
+                        <li>PHP and databases</li>
+                        <li>Deploy my portfolio online</li>
+                    </ol>
+                </div>
 
-            <h3>Tools I Use</h3>
-            <dl>
-                <dt>VS Code</dt>
-                <dd>The code editor I use for every lab.</dd>
-                <dt>Chrome DevTools</dt>
-                <dd>Inspects the HTML of any page and helps me find mistakes.</dd>
-                <dt>Git and GitHub</dt>
-                <dd>Saves versions of my code and shares my projects online.</dd>
-            </dl>
+                <div>
+                    <h3>Tools I Use</h3>
+                    <dl>
+                        <dt>VS Code</dt>
+                        <dd>The code editor I use for every lab.</dd>
+                        <dt>Chrome DevTools</dt>
+                        <dd>Inspects the HTML of any page and helps me find mistakes.</dd>
+                        <dt>Git and GitHub</dt>
+                        <dd>Saves versions of my code and shares my projects online.</dd>
+                    </dl>
+                </div>
+            </div>
         </section>
 
         <section id="projects">
             <h2>Projects</h2>
-            <article class="card">
-                <h3>Simple Calculator</h3>
-                <p>A calculator that performs basic arithmetic operations.</p>
-                <img src="images/project-calculator.png" alt="Screenshot of the calculator showing 12 + 30 = 42" width="400"
-                    height="250">
-                <p>A calculator that adds, subtracts, multiplies and divides.</p>
-            </article>
+            <div class="project-grid">
+                <article class="card">
+                    <h3>Simple Calculator</h3>
+                    <p>A calculator that performs basic arithmetic operations.</p>
+                    <img src="images/project-calculator.png" alt="Screenshot of the calculator showing 12 + 30 = 42" width="400"
+                        height="250">
+                    <p>A calculator that adds, subtracts, multiplies and divides.</p>
+                </article>
 
-            <article class="card">
-                <h3>Library Management System</h3>
-                <p>A program for borrowing and returning books.</p>
-                <img src="images/project-library.png" alt="Screenshot of the Library management system" width="400"
-                    height="250">
-                <p>The library is managed across the system.</p>
-            </article>
+                <article class="card">
+                    <h3>Library Management System <span class="badge">New</span></h3>
+                    <p>A program for borrowing and returning books.</p>
+                    <img src="images/project-library.png" alt="Screenshot of the Library management system" width="400"
+                        height="250">
+                    <p>The library is managed across the system.</p>
+                </article>
 
-            <article class="card">
-                <h3>Chess Game</h3>
-                <p>A game where players compete using chess pieces.</p>
-            </article>
+                <article class="card">
+                    <h3>Chess Game</h3>
+                    <p>A game where players compete using chess pieces.</p>
+                </article>
+            </div>
 
             <h3>My First Python Program</h3>
             <p>The first thing I wrote in Python was <code>print("Hello, World!")</code>.
                 Later I wrote this loop:</p>
-            <pre><code>for i in range(3):
+            <pre><code># this loop prints a greeting three times, once for each value of i
+for i in range(3):
 print("Hello", i)
 </code></pre>
 
@@ -205,204 +221,209 @@ print("Hello", i)
                 <label for="degree">Degree progress:</label>
                 <progress id="degree" value="40" max="100">40%</progress> 40%
             </p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Year</th>
-                        <th>Semester</th>
-                        <th>Course Title</th>
-                        <th>Credit Hour</th>
-                        <th>Grade</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Year 1, Semester 1 -->
-                    <tr>
-                        <td rowspan="14">Year 1</td>
-                        <td rowspan="7">Semester 1</td>
-                        <td>Geography of Ethiopia and the Horn</td>
-                        <td>3</td>
-                        <td>A</td>
-                    </tr>
-                    <tr>
-                        <td>General Psychology</td>
-                        <td>3</td>
-                        <td>A</td>
-                    </tr>
-                    <tr>
-                        <td>Logic and Critical Thinking</td>
-                        <td>3</td>
-                        <td>A-</td>
-                    </tr>
-                    <tr>
-                        <td>Entrepreneurship</td>
-                        <td>3</td>
-                        <td>A</td>
-                    </tr>
-                    <tr>
-                        <td>Social Anthropology</td>
-                        <td>2</td>
-                        <td>A</td>
-                    </tr>
-                    <tr>
-                        <td>Communicative English Language Skills I</td>
-                        <td>3</td>
-                        <td>A+</td>
-                    </tr>
-                    <tr>
-                        <td>Basic Mathematics for Natural Sciences</td>
-                        <td>3</td>
-                        <td>A</td>
-                    </tr>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Year</th>
+                            <th>Semester</th>
+                            <th>Course Title</th>
+                            <th>Credit Hour</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Year 1, Semester 1 -->
+                        <tr>
+                            <td rowspan="14">Year 1</td>
+                            <td rowspan="7">Semester 1</td>
+                            <td>Geography of Ethiopia and the Horn</td>
+                            <td>3</td>
+                            <td>A</td>
+                        </tr>
+                        <tr>
+                            <td>General Psychology</td>
+                            <td>3</td>
+                            <td>A</td>
+                        </tr>
+                        <tr>
+                            <td>Logic and Critical Thinking</td>
+                            <td>3</td>
+                            <td>A-</td>
+                        </tr>
+                        <tr>
+                            <td>Entrepreneurship</td>
+                            <td>3</td>
+                            <td>A</td>
+                        </tr>
+                        <tr>
+                            <td>Social Anthropology</td>
+                            <td>2</td>
+                            <td>A</td>
+                        </tr>
+                        <tr>
+                            <td>Communicative English Language Skills I</td>
+                            <td>3</td>
+                            <td>A+</td>
+                        </tr>
+                        <tr>
+                            <td>Basic Mathematics for Natural Sciences</td>
+                            <td>3</td>
+                            <td>A</td>
+                        </tr>
 
-                    <!-- Year 1, Semester 2 -->
-                    <tr>
-                        <td rowspan="7">Semester 2</td>
-                        <td>Introduction to Emerging Technologies</td>
-                        <td>3</td>
-                        <td>A</td>
-                    </tr>
-                    <tr>
-                        <td>Communicative English Language Skills II</td>
-                        <td>3</td>
-                        <td>A</td>
-                    </tr>
-                    <tr>
-                        <td>Inclusiveness</td>
-                        <td>2</td>
-                        <td>A-</td>
-                    </tr>
-                    <tr>
-                        <td>Applied Mathematics I</td>
-                        <td>4</td>
-                        <td>A+</td>
-                    </tr>
-                    <tr>
-                        <td>Moral and Civic Education</td>
-                        <td>2</td>
-                        <td>B+</td>
-                    </tr>
-                    <tr>
-                        <td>General Physics</td>
-                        <td>3</td>
-                        <td>A-</td>
-                    </tr>
-                    <tr>
-                        <td>Physical Fitness</td>
-                        <td>0</td>
-                        <td>P</td>
-                    </tr>
+                        <!-- Year 1, Semester 2 -->
+                        <tr>
+                            <td rowspan="7">Semester 2</td>
+                            <td>Introduction to Emerging Technologies</td>
+                            <td>3</td>
+                            <td>A</td>
+                        </tr>
+                        <tr>
+                            <td>Communicative English Language Skills II</td>
+                            <td>3</td>
+                            <td>A</td>
+                        </tr>
+                        <tr>
+                            <td>Inclusiveness</td>
+                            <td>2</td>
+                            <td>A-</td>
+                        </tr>
+                        <tr>
+                            <td>Applied Mathematics I</td>
+                            <td>4</td>
+                            <td>A+</td>
+                        </tr>
+                        <tr>
+                            <td>Moral and Civic Education</td>
+                            <td>2</td>
+                            <td>B+</td>
+                        </tr>
+                        <tr>
+                            <td>General Physics</td>
+                            <td>3</td>
+                            <td>A-</td>
+                        </tr>
+                        <tr>
+                            <td>Physical Fitness</td>
+                            <td>0</td>
+                            <td>P</td>
+                        </tr>
 
-                    <!-- Year 2, Semester 1 -->
-                    <tr>
-                        <td rowspan="11">Year 2</td>
-                        <td rowspan="6">Semester 1</td>
-                        <td>Global Trends (GT)</td>
-                        <td>2</td>
-                        <td>B</td>
-                    </tr>
-                    <tr>
-                        <td>History of Ethiopia and the Horn</td>
-                        <td>3</td>
-                        <td>B</td>
-                    </tr>
-                    <tr>
-                        <td>Discrete Mathematics and Combinatorics</td>
-                        <td>3</td>
-                        <td>A-</td>
-                    </tr>
-                    <tr>
-                        <td>Probability and Statistics</td>
-                        <td>3</td>
-                        <td>B-</td>
-                    </tr>
-                    <tr>
-                        <td>Intro to Software Engineering</td>
-                        <td>4</td>
-                        <td>A-</td>
-                    </tr>
-                    <tr>
-                        <td>Fundamentals of Programming I (FOP I)</td>
-                        <td>3</td>
-                        <td>B-</td>
-                    </tr>
+                        <!-- Year 2, Semester 1 -->
+                        <tr>
+                            <td rowspan="11">Year 2</td>
+                            <td rowspan="6">Semester 1</td>
+                            <td>Global Trends (GT)</td>
+                            <td>2</td>
+                            <td>B</td>
+                        </tr>
+                        <tr>
+                            <td>History of Ethiopia and the Horn</td>
+                            <td>3</td>
+                            <td>B</td>
+                        </tr>
+                        <tr>
+                            <td>Discrete Mathematics and Combinatorics</td>
+                            <td>3</td>
+                            <td>A-</td>
+                        </tr>
+                        <tr>
+                            <td>Probability and Statistics</td>
+                            <td>3</td>
+                            <td>B-</td>
+                        </tr>
+                        <tr>
+                            <td>Intro to Software Engineering</td>
+                            <td>4</td>
+                            <td>A-</td>
+                        </tr>
+                        <tr>
+                            <td>Fundamentals of Programming I (FOP I)</td>
+                            <td>3</td>
+                            <td>B-</td>
+                        </tr>
 
-                    <!-- Year 2, Semester 2 -->
-                    <tr>
-                        <td rowspan="5">Semester 2</td>
-                        <td>Digital Logic Design (DLD)</td>
-                        <td>3</td>
-                        <td>A-</td>
-                    </tr>
-                    <tr>
-                        <td>Economics</td>
-                        <td>3</td>
-                        <td>A</td>
-                    </tr>
-                    <tr>
-                        <td>Data Communication and Computer Networks (DCC)</td>
-                        <td>4</td>
-                        <td>C+</td>
-                    </tr>
-                    <tr>
-                        <td>Database Systems (DS)</td>
-                        <td>3</td>
-                        <td>B+</td>
-                    </tr>
-                    <tr>
-                        <td>Fundamentals of Programming II (FOP II)</td>
-                        <td>3</td>
-                        <td>A</td>
-                    </tr>
+                        <!-- Year 2, Semester 2 -->
+                        <tr>
+                            <td rowspan="5">Semester 2</td>
+                            <td>Digital Logic Design (DLD)</td>
+                            <td>3</td>
+                            <td>A-</td>
+                        </tr>
+                        <tr>
+                            <td>Economics</td>
+                            <td>3</td>
+                            <td>A</td>
+                        </tr>
+                        <tr>
+                            <td>Data Communication and Computer Networks (DCC)</td>
+                            <td>4</td>
+                            <td>C+</td>
+                        </tr>
+                        <tr>
+                            <td>Database Systems (DS)</td>
+                            <td>3</td>
+                            <td>B+</td>
+                        </tr>
+                        <tr>
+                            <td>Fundamentals of Programming II (FOP II)</td>
+                            <td>3</td>
+                            <td>A</td>
+                        </tr>
 
-                    <!-- Year 3, Semester 1 -->
-                    <tr>
-                        <td>Year 3</td>
-                        <td>Semester 1</td>
-                        <td>Object-Oriented Programming (OOP)</td>
-                        <td>3</td>
-                        <td>In Progress</td>
-                    </tr>
-                    <tr>
-                        <td rowspan="4"></td>
-                        <td rowspan="4"></td>
-                        <td>Data Structures and Algorithms (DSA)</td>
-                        <td>4</td>
-                        <td>In Progress</td>
-                    </tr>
-                    <tr>
-                        <td>Computer Organization and Architecture (COA)</td>
-                        <td>4</td>
-                        <td>In Progress</td>
-                    </tr>
-                    <tr>
-                        <td>Internet Programming (IP)</td>
-                        <td>3</td>
-                        <td>In Progress</td>
-                    </tr>
-                    <tr>
-                        <td>Software Architecture and Modeling (SAM)</td>
-                        <td>4</td>
-                        <td>In Progress</td>
-                    </tr>
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="3" align="center"><strong>Total credit hours</strong></td>
-                        <td align="center"><strong>90</strong></td>
-                        <td></td>
-                    </tr>
-            </table>
+                        <!-- Year 3, Semester 1 -->
+                        <tr>
+                            <td>Year 3</td>
+                            <td>Semester 1</td>
+                            <td>Object-Oriented Programming (OOP)</td>
+                            <td>3</td>
+                            <td>In Progress</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="4"></td>
+                            <td rowspan="4"></td>
+                            <td>Data Structures and Algorithms (DSA)</td>
+                            <td>4</td>
+                            <td>In Progress</td>
+                        </tr>
+                        <tr>
+                            <td>Computer Organization and Architecture (COA)</td>
+                            <td>4</td>
+                            <td>In Progress</td>
+                        </tr>
+                        <tr>
+                            <td>Internet Programming (IP)</td>
+                            <td>3</td>
+                            <td>In Progress</td>
+                        </tr>
+                        <tr>
+                            <td>Software Architecture and Modeling (SAM)</td>
+                            <td>4</td>
+                            <td>In Progress</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" align="center"><strong>Total credit hours</strong></td>
+                            <td align="center"><strong>90</strong></td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
         </section>
 
         <section id="contact">
             <h2>Contact</h2>
             <p>Address:<br>Addis Ababa,<br>Ethiopia</p>
-            <p>Email: <a href="mailto:alazarwalle45@gmail.com">alazarwalle45@gmail.com</a></p>
-            <p>Phone: <a href="tel:+251967306338">+251&nbsp;967&nbsp;306&nbsp;338</a></p>
-            <p>GitHub: <a href="https://github.com/Alazar-w">github.com/Alazar-w</a></p>
-            <p>LinkedIn: <a href="https://www.linkedin.com/in/alazarw">linkedin.com/in/alazarw</a></p>
-            <p><a href="files/cv.pdf" download>Download my CV (PDF)</a></p>
+            <div class="contact-links">
+                <p>Email: <a href="mailto:alazarwalle45@gmail.com">alazarwalle45@gmail.com</a></p>
+                <p>Phone: <a href="tel:+251967306338">+251&nbsp;967&nbsp;306&nbsp;338</a></p>
+                <p>GitHub: <a href="https://github.com/Alazar-w">github.com/Alazar-w</a></p>
+                <p>LinkedIn: <a href="https://www.linkedin.com/in/alazarw">linkedin.com/in/alazarw</a></p>
+                <p><a href="files/cv.pdf" download>Download my CV (PDF)</a></p>
+            </div>
 
 
 
@@ -534,10 +555,11 @@ print("Hello", i)
         ctx2.fillText("JavaScript", 160, 145);
         ctx2.fillText("Python", 235, 145);
     </script>
+    <a href="#top" class="back-to-top">↑ Top</a>
 </body>
 <footer>
-    <p>Last updated: <time datetime="2026-11-05">5 November 2026</time></p>
     <p>&copy;Copyright 2026 Alazar Walle. All rights reserved.</p>
+    <p>Last updated: <time datetime="2026-11-05">5 November 2026</time></p>
 </footer>
 
 </html>
