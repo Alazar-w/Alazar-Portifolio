@@ -2,12 +2,27 @@
    Portfolio stylesheet — Alazar Walle
    ========================================== */
 
-/* Palette
-   Primary  #0f6b5c   (deep green)
-   Dark     #1d2b2a   (text)
-   Accent   hsl(42, 95%, 50%)   (gold)
-   Light    #f3f7f5   (page background)
-*/
+/* ---------- Variables ---------- */
+:root {
+    --primary: #0f6b5c;            /* headings, links, borders */
+    --primary-dark: #06362e;       /* dark end of the header, the sticky menu */
+    --brand: var(--primary);       /* backgrounds with white text: buttons, header */
+    --brand-hover: #0a5044;
+    --accent: hsl(42, 95%, 50%);   /* gold */
+    --text: #1d2b2a;
+    --muted: #5b6e6a;
+    --bg: #f3f7f5;
+    --surface: white;              /* cards, tables, form fields */
+    --border: #d3e0db;
+    --overlay: rgba(255, 255, 255, 0.88);
+    --glow: #fff4d1;
+    --stripe: #edf4f1;             /* striped table rows */
+    --card-hover: #f0f7f4;
+    --visited: #6a3fa0;
+    --link-hover: hsl(42, 95%, 30%);
+    --space: 1rem;
+    --radius: 0.5rem;
+}
 
 /* ---------- Reset ---------- */
 * {
@@ -21,8 +36,8 @@ html {
 
 body {
     margin: 0;                /* remove the browser's default 8px */
-    background-color: #f3f7f5;
-    color: #1d2b2a;                 /* hex */
+    background-color: var(--bg);
+    color: var(--text);                /* page text */
     font-family: 'Nunito', Arial, sans-serif;
     font-size: 1rem;
     line-height: 1.6;        /* 1.6 × the font size: easier to read */
@@ -35,7 +50,7 @@ h1, h2, h3 {
 }
 
 h1 {
-    color: #0f6b5c;                 /* hex */
+    color: var(--primary);                 /* hex */
     font-size: 2.5rem;   /* 40px: rem kept, a name at 6vw gets tiny on phones and huge on wide screens */
     text-align: center;
     font-weight: 700;
@@ -43,7 +58,7 @@ h1 {
 }
 
 h2 {
-    color: rgb(15, 107, 92);        /* the same green in RGB */
+    color: var(--primary);
     font-size: 1.8rem;   /* about 29px */
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -51,7 +66,7 @@ h2 {
 }
 
 h3 {
-    color: hsl(170, 75%, 24%);      /* the same green in HSL */
+    color: var(--primary);
     font-size: 1.2rem;   /* about 19px */
 }
 
@@ -60,7 +75,7 @@ mark {
 }
 
 a {
-    color: #0f6b5c;
+    color: var(--primary);
     text-decoration: none;   /* removes the underline */
 }
 
@@ -77,13 +92,13 @@ code, pre {
 .tagline {
     text-align: center;
     font-size: 1.2rem;
-    color: #5b6e6a;
+    color: var(--muted);
     letter-spacing: 1px;
 }
 
 .btn {
-    background-color: #0f6b5c;
-    background-image: linear-gradient(#0f6b5c, #0a5044);
+    background-color: var(--brand);
+    background-image: linear-gradient(var(--brand), var(--brand-hover));
     color: white;
     font-family: inherit;      /* buttons do not inherit fonts by default */
     font-size: 1rem;
@@ -96,7 +111,7 @@ code, pre {
 }
 
 .card {
-    background-color: white;
+    background-color: var(--surface);
 }
 
 /* ---------- Combinators ---------- */
@@ -109,7 +124,7 @@ nav a {
 
 /* child: only paragraphs directly inside a card */
 .card > p {
-    color: #5b6e6a;
+    color: var(--muted);
 }
 
 /* adjacent sibling: the first paragraph after each section heading */
@@ -129,7 +144,9 @@ input[type="number"],
 input[type="date"],
 select,
 textarea {
-    border: 2px solid #0f6b5c;
+    border: 2px solid var(--primary);
+    background-color: var(--surface);
+    color: var(--text);
     font-family: inherit;
     font-size: 1rem;
 }
@@ -163,7 +180,7 @@ a[download]::before {
 
 h2::before {
     content: "// ";
-    color: hsl(42, 95%, 50%);   /* accent gold */
+    color: var(--accent);   /* accent gold */
 }
 
 h2 + p::first-line {
@@ -171,13 +188,13 @@ h2 + p::first-line {
 }
 
 /* ---------- Link states ---------- */
-a:link    { color: #0f6b5c; }     /* not visited yet */
-a:visited { color: #6a3fa0; }     /* already visited */
-a:hover   { color: hsl(42, 95%, 30%); text-decoration: underline; }
+a:link    { color: var(--primary); }     /* not visited yet */
+a:visited { color: var(--visited); }     /* already visited */
+a:hover   { color: var(--link-hover); text-decoration: underline; }
 a:active  { color: #b03a2e; }     /* while the mouse button is down */
 
 .btn:hover {
-    background-color: #0a5044;    /* darker green */
+    background-color: var(--brand-hover);    /* darker green */
 }
 
 .btn-secondary:hover {
@@ -191,11 +208,11 @@ ol li:first-child {
 
 /* striped table rows */
 tbody tr:nth-child(even) {
-    background-color: #edf4f1;
+    background-color: var(--stripe);
 }
 
 .card:hover {
-    background-color: #f0f7f4;
+    background-color: var(--card-hover);
 }
 
 /* links to my own pages, except the menu links */
@@ -207,7 +224,7 @@ tbody tr:nth-child(even) {
 main {
     max-width: 700px;   /* tried 700px and 1200px: 700px gives the most comfortable line length, nothing overflows */
     margin: 0 auto;
-    padding: 0 1rem;
+    padding: 0 var(--space);
 }
 
 header {
@@ -237,7 +254,7 @@ nav a {
     display: inline-block;
     padding: 0.5rem 1rem;
     margin: 0.25rem;
-    border: 2px solid #0f6b5c;
+    border: 2px solid var(--primary);
 }
 
 label[for^="lvl"] {
@@ -253,14 +270,15 @@ aside {
 }
 
 aside {
-    border-left: 6px solid hsl(42, 95%, 50%);
+    border-left: 6px solid var(--accent);
 }
 
 .card {
     padding: 1rem 1.5rem;
     margin: 1rem 0;
-    border: 1px solid #d3e0db;
-    border-left: 4px solid hsl(42, 95%, 50%);   /* accent on the left only */
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);   /* accent on the left only */
+    border-radius: var(--radius);
 }
 
 .card img,
@@ -278,12 +296,13 @@ iframe {
 .btn {
     padding: 0.6rem 1.2rem;
     margin: 0.5rem 0.25rem 0 0;
+    border-radius: var(--radius);
 }
 
 fieldset {
     margin: 0 0 1rem;
     padding: 1rem;
-    border: 2px solid #d3e0db;
+    border: 2px solid var(--border);
 }
 
 input[type="text"],
@@ -299,12 +318,12 @@ textarea {
 table {
     border-collapse: collapse;   /* one line between cells, like cellspacing="0" */
     margin: 1rem 0;
-    background-color: white;
+    background-color: var(--surface);
 }
 
 th,
 td {
-    border: 1px solid #c3d3cc;   /* like border="1" */
+    border: 1px solid var(--border);   /* like border="1" */
     padding: 0.5rem 0.75rem;     /* like cellpadding */
 }
 
@@ -321,7 +340,7 @@ ul ul {
 /* ---------- Header ---------- */
 header {
     background-image: url("../images/pattern.png"),
-                      linear-gradient(120deg, #0f6b5c, #06362e);
+                      linear-gradient(120deg, var(--brand), var(--primary-dark));
     color: white;
 }
 
@@ -344,14 +363,14 @@ nav a:hover {
 }
 
 header .btn {
-    background-color: hsl(42, 95%, 50%);
+    background-color: var(--accent);
     background-image: none;   /* the .btn gradient is painted on top of the colour */
     color: #1d2b2a;
 }
 
 /* ---------- Contact ---------- */
 #contact {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+    background-image: linear-gradient(var(--overlay), var(--overlay)),
                       url("../images/contact-bg.jpg");
     background-size: cover;
     background-position: center;
@@ -359,7 +378,7 @@ header .btn {
 }
 
 aside {
-    background-image: radial-gradient(circle at top left, #fff4d1, white 70%);
+    background-image: radial-gradient(circle at top left, var(--glow), var(--surface) 70%);
 }
 
 footer {
@@ -410,7 +429,7 @@ pre {
 body > nav {
     position: sticky;
     top: 0;
-    background-color: #06362e;   /* the dark end of the header gradient */
+    background-color: var(--primary-dark);   /* the dark end of the header gradient */
     text-align: center;
     padding: 0.5rem;
     z-index: 100;                /* stays above the badge and everything else */
@@ -420,7 +439,7 @@ a.back-to-top {
     position: fixed;
     bottom: 1.5rem;
     right: 1.5rem;
-    background-color: hsl(42, 95%, 50%);
+    background-color: var(--accent);
     color: #1d2b2a;
     padding: 0.5rem 1rem;
     font-weight: 600;
@@ -435,7 +454,7 @@ a.back-to-top {
     position: absolute;
     top: 0.75rem;
     right: 0.75rem;
-    background-color: hsl(42, 95%, 50%);
+    background-color: var(--accent);
     color: #1d2b2a;
     font-size: 0.75rem;
     padding: 0.2rem 0.6rem;
@@ -455,8 +474,9 @@ a.back-to-top {
     width: 90%;
     max-width: 420px;
     padding: 2rem;
-    background-color: white;
-    border: 1px solid #d3e0db;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     text-align: center;
 }
 
@@ -511,8 +531,9 @@ footer p {
 .contact-links p {
     margin: 0;
     padding: 0.4rem 0.8rem;
-    background-color: white;
-    border: 1px solid #d3e0db;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
 }
 
 /* Your turn: label + meter on one centred row */
